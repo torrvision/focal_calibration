@@ -275,7 +275,7 @@ if __name__ == "__main__":
 
     best_val_acc = 0
     for epoch in range(start_epoch, num_epochs):
-        scheduler.step()
+        
         if (args.loss_function == 'focal_loss' and args.gamma_schedule == 1):
             if (epoch < args.gamma_schedule_step1):
                 gamma = args.gamma
@@ -332,6 +332,7 @@ if __name__ == "__main__":
                         loss_function_save_name(args.loss_function, args.gamma_schedule, gamma, args.gamma, args.gamma2, args.gamma3, args.lamda) + \
                         '_' + str(epoch + 1) + '.model'
             torch.save(net.state_dict(), save_name)
+        scheduler.step()
 
 
     with open(save_name[:save_name.rfind('_')] + '_train_loss.json', 'a') as f:
